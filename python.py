@@ -1340,7 +1340,7 @@ class sambhajinagar(Factory):
         
 obj = sambhajinagar()
 obj.show2()
-'''
+
 # to aacess 
 class Factory:
     __a = "pune"
@@ -1349,3 +1349,259 @@ class Factory:
         
 obj = Factory()
 obj.show()
+
+
+
+class demo:
+    def __init__(self):
+        self.name = "public memeber"     #public
+        self._age = 21                   #protected
+        self.__salary = 2000               # private
+        
+        
+    def show(self):
+        print("inside the class:")
+        print("public:", self.name)
+        print("protected:", self._age)
+        print("private:", self.__salary)
+        
+'''
+# abstraction
+'''''
+from abc import ABC, abstractmethod
+
+class abstrat(ABC):
+    @abstractmethod
+    def perimeter(self):
+        pass 
+    
+    @abstractmethod
+    def area(self):
+        pass
+    
+class square(abstrat):
+    def __init__(self,side):
+        self.side=side
+        
+    def perimeter(Self):
+         print("i have")
+                 
+    def area(self):
+         print(" have created")   
+        
+        
+class circle(abstrat):
+    def __init__(self,radius):
+        self.radius=radius
+        
+        def perimeter(Self):
+            print("i have")
+            
+        def area(self):
+            print(" have created")
+                  
+obj = circle(8)
+obj2 = square(12)
+'''
+
+# dunder methods
+'''''
+class animal:
+    def __init__(self,name,age):
+        self.name = name
+        self.age = age
+        
+    def __str__(self):
+        return f"tum kaise hoti tumhara naam kya hoti {self.name}"
+    
+    def __add__(self,other):
+        return f"tum dono kuta sher ak hi hoti {self.age + other.age}"
+    
+
+obj = animal("kuta", 14)
+obj2 = animal("sher", 11)
+
+print(obj + obj2)
+'''
+'''''
+class animal:
+    def __init__(self,name,age):
+        self.name = name
+        self.age = age
+        
+    def __str__(self):
+        return f"tum kaise hoti tumhara naam kya hoti {self.name}"
+    
+    def __add__(self,other):
+        sum = 0
+        for i in other:
+            sum = sum + i.age
+        return f"tum dono kuta sher ak hi hoti {self.age + sum}"
+    
+
+obj = animal("kuta", 14)
+obj2 = animal("sher", 11)
+obj3 = animal("makad",16)
+print(obj + (obj2,obj3))
+'''
+#decorator
+'''''
+class animal:
+    @property
+    def show(self):
+        print("kesa hey re tu")
+    
+obj = animal()
+
+obj.show
+
+
+
+
+
+def decorate(func):
+    def wrapper():
+        print("i will print my self before the fuc")
+        func()
+        print("i will print after the func")
+    return wrapper
+
+
+@decorate
+def hello():
+    print("hello i am ranga")
+
+
+hello()
+
+
+def decorate(func):
+    def wrapper(a,b):
+        print(" your addition is")
+        func(a,b)
+        print("i will print after the func")
+    return wrapper
+
+
+@decorate
+def addition(a,b):
+    print(f"your total is {a+b}")
+
+
+
+addition(12,76)
+
+'''
+
+# args kwargs
+'''''
+
+def addition(*args):
+    sum = 0 
+    for i in args:
+        sum = sum + i
+    print(sum)
+
+addition(12,213,435,53)
+
+def info(**kwargs):
+    print("your info\n\n")
+    for i in kwargs:
+        print(f"{i} :{ kwargs[i]}")
+        
+        
+info(name = "ranga", age = 333 , design =" chuchaa")
+
+def decorate(func):
+    def wrapper(*args,**kwargs):
+        print(" your addition is")
+        func(*args,**kwargs)
+        print("i will print after the func")
+    return wrapper
+
+
+@decorate
+def addition(a,b):
+    print(f"your total is {a+b}")
+
+
+
+addition(12,76)
+'''
+
+
+# comphrehension (list , dic ,set)
+'''''
+l = []
+for i in range(1,21):
+    if i % 2==0:
+        l.append(i)
+print()
+
+
+l = [i for i in range(1,21) if i % 2==0]
+
+l = {i : i**2 for i in range (1,10)}
+
+print(l)
+
+l = {x*x for x in range(10) if x % 2 == 0}
+
+'''
+
+# lamda function
+'''''
+
+addition = lambda a,b : a+b
+
+print(addition(12,13))
+
+
+
+addition = lambda a: "even" if a %2 == 0 else "odd"
+print(addition(12))
+'''
+
+# map filter and zip
+'''''
+a = [1,2,3,4,5]
+
+result = map(lambda x : x*2,a)
+print(list(result))
+
+
+a = [1,2,3,4,5]
+
+def double(x):
+    return x*2
+result = map(double,a)
+
+print(list(result)
+'''
+
+'''''
+def even (x):
+     if x %2 == 0:
+         return True
+     else:
+         return False
+     
+     a = [1,2,3,4,5]
+     
+     result = filter(even , a)
+     print(list(result))
+
+
+a = [1,2,3,4,5]
+
+result = filter(lambda x : True if x%2 ==0 else False , a)
+
+print(list(result))
+'''
+
+
+
+
+
+
+
